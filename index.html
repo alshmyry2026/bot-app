@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #f4f6f8; margin: 0; padding: 15px; color: #333; }
+    .header { text-align: center; margin-bottom: 20px; font-size: 20px; font-weight: bold; }
+    .card { background: #fff; border-radius: 12px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .card-title { display: flex; justify-content: space-between; align-items: center; font-weight: bold; margin-bottom: 10px; font-size: 15px; }
+    .input-group { margin-bottom: 10px; }
+    input[type="text"], input[type="password"] { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; background: #fafafa; }
+    .status-active { color: #2ecc71; font-size: 13px; font-weight: bold; }
+    .btn-save { width: 100%; background-color: #0088cc; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  </style>
+</head>
+<body>
+
+  <div class="header">لوحة تحكم البوت</div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>الإعدادات الأساسية</span>
+      <span class="status-active">✔ فعّال</span>
+    </div>
+    <div class="input-group">
+      <input type="text" placeholder="البريد الإلكتروني للقلعة">
+    </div>
+    <div class="input-group">
+      <input type="password" placeholder="كلمة المرور">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">إعدادات المهام التلقائية</div>
+    <div class="toggle-row">
+      <span>ضرب المتمردين</span>
+      <input type="checkbox" checked>
+    </div>
+    <div class="toggle-row">
+      <span>جمع الموارد</span>
+      <input type="checkbox" checked>
+    </div>
+    <div class="toggle-row">
+      <span>تدريب القوات</span>
+      <input type="checkbox">
+    </div>
+  </div>
+
+  <button class="btn-save" onclick="Telegram.WebApp.close()">حفظ الإعدادات</button>
+
+  <script>
+    Telegram.WebApp.ready();
+    Telegram.WebApp.expand();
+  </script>
+</body>
+</html>
